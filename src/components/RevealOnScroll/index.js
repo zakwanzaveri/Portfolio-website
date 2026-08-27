@@ -1,0 +1,1 @@
+export { RevealWrapper } from './RevealOnScroll';

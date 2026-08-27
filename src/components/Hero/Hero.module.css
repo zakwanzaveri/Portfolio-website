@@ -1,0 +1,304 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--nav-height) + var(--space-8)) var(--container-padding) var(--space-12);
+  overflow: hidden;
+}
+
+.background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.orb {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 400px;
+  height: 400px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 107, 26, 0.12) 0%, transparent 70%);
+  filter: blur(60px);
+  opacity: 0.5;
+  animation: orbFloat 12s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  pointer-events: none;
+}
+
+.orb:nth-child(2) {
+  background: radial-gradient(circle at 70% 70%, rgba(255, 140, 30, 0.1) 0%, transparent 70%);
+}
+
+.orb:nth-child(3) {
+  background: radial-gradient(circle at 50% 50%, rgba(255, 200, 80, 0.06) 0%, transparent 70%);
+  width: 300px;
+  height: 300px;
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translate(-50%, -50%) translate(0, 0); }
+  25% { transform: translate(-50%, -50%) translate(30px, -20px); }
+  50% { transform: translate(-50%, -50%) translate(-20px, 30px); }
+  75% { transform: translate(-50%, -50%) translate(20px, 25px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb {
+    animation: none;
+  }
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.greeting {
+  font-size: var(--text-lg);
+  font-weight: 400;
+  color: var(--color-accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-2);
+}
+
+.name {
+  font-size: var(--text-6xl);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-3);
+  background: linear-gradient(135deg, #ffffff 0%, #d0d0d8 40%, #ff6b1a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% 200%;
+  animation: gradientShift 3s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.role {
+  font-size: var(--text-2xl);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-6);
+  font-family: var(--font-body);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.roleAccent {
+  color: var(--color-text-primary);
+  position: relative;
+}
+
+.roleAccent::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: underlineGrow 1.2s var(--transition-spring) forwards;
+  animation-delay: 500ms;
+}
+
+@keyframes underlineGrow {
+  to { transform: scaleX(1); }
+}
+
+.roleDivider {
+  color: var(--color-text-muted);
+  font-weight: 300;
+}
+
+.roleTags {
+  color: var(--color-accent);
+  font-weight: 400;
+  font-size: var(--text-lg);
+}
+
+.ctaGroup {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-12);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
+  font-size: var(--text-base);
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-base);
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+}
+
+.cta:hover::before {
+  transform: translateX(100%);
+}
+
+.ctaPrimary {
+  background: var(--color-accent);
+  color: #0d0d11;
+  box-shadow: 0 4px 20px rgba(255, 107, 26, 0.35);
+}
+
+.ctaSecondary {
+  background: var(--color-bg-card);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  backdrop-filter: var(--glass-blur);
+}
+
+.ctaPrimary:hover {
+  background: var(--color-accent-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(255, 107, 26, 0.45);
+}
+
+.ctaPrimary:active {
+  transform: translateY(0);
+}
+
+.ctaSecondary:hover {
+  background: var(--color-bg-card-hover);
+  border-color: var(--color-accent);
+  transform: translateY(-3px);
+}
+
+.scrollIndicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.scrollArrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-card);
+  backdrop-filter: var(--glass-blur);
+  animation: float 2s ease-in-out infinite;
+  transition: all var(--transition-base);
+}
+
+.scrollArrow:hover {
+  border-color: var(--color-accent);
+  background: var(--color-bg-card-hover);
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: calc(var(--nav-height) + var(--space-6)) var(--space-4) var(--space-10);
+  }
+
+  .name {
+    font-size: var(--text-5xl);
+  }
+
+  .role {
+    font-size: var(--text-xl);
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .roleTags {
+    font-size: var(--text-base);
+  }
+
+  .roleAccent::after {
+    display: none;
+  }
+
+  .ctaGroup {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cta {
+    width: 100%;
+    max-width: 280px;
+    justify-content: center;
+  }
+
+  .orb {
+    width: 280px;
+    height: 280px;
+  }
+
+  .orb:nth-child(3) {
+    width: 220px;
+    height: 220px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .canvas {
+    display: none;
+  }
+  .name {
+    animation: none;
+    background-position: 0% 50%;
+  }
+  .roleAccent::after {
+    animation: none;
+    transform: scaleX(1);
+  }
+  .scrollIndicator {
+    animation: none;
+  }
+  .scrollArrow {
+    animation: none;
+  }
+}
